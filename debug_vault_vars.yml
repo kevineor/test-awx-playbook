@@ -1,0 +1,95 @@
+---
+- name: Debug All Variables and Secrets (HashiCorp Vault Demo)
+  hosts: all
+  gather_facts: yes
+
+  tasks:
+    - name: Display all Ansible facts
+      ansible.builtin.debug:
+        var: ansible_facts
+        verbosity: 0
+      tags:
+        - facts
+
+    - name: Display all host variables (hostvars)
+      ansible.builtin.debug:
+        var: hostvars[inventory_hostname]
+        verbosity: 0
+      tags:
+        - hostvars
+
+    - name: Display all group names
+      ansible.builtin.debug:
+        var: group_names
+        verbosity: 0
+      tags:
+        - groups
+
+    - name: Display all groups
+      ansible.builtin.debug:
+        var: groups
+        verbosity: 0
+      tags:
+        - groups
+
+    - name: Display inventory hostname
+      ansible.builtin.debug:
+        msg: "Current host: {{ inventory_hostname }}"
+      tags:
+        - inventory
+
+    - name: Display all variables (vars)
+      ansible.builtin.debug:
+        var: vars
+        verbosity: 0
+      tags:
+        - allvars
+
+    - name: Display environment variables
+      ansible.builtin.debug:
+        var: ansible_env
+        verbosity: 0
+      tags:
+        - environment
+
+    - name: Display play hosts
+      ansible.builtin.debug:
+        var: ansible_play_hosts
+        verbosity: 0
+      tags:
+        - play
+
+    - name: Display all extra variables
+      ansible.builtin.debug:
+        msg: "Extra vars are included in the vars output above"
+      tags:
+        - extravars
+
+    - name: Display vault secrets (if any are defined)
+      ansible.builtin.debug:
+        msg: |
+          Note: Any vault-encrypted variables will be displayed here.
+          Common vault variable names to check:
+          - vault_password
+          - vault_secret
+          - vault_token
+          Check the 'vars' output above for vault-prefixed variables.
+      tags:
+        - vault
+
+    - name: Summary of all variable sources
+      ansible.builtin.debug:
+        msg:
+          - "============================================"
+          - "VARIABLE SOURCES SUMMARY"
+          - "============================================"
+          - "1. Ansible Facts: See 'ansible_facts' output"
+          - "2. Host Variables: See 'hostvars' output"
+          - "3. Group Variables: See 'groups' output"
+          - "4. All Variables: See 'vars' output"
+          - "5. Environment: See 'ansible_env' output"
+          - "6. Extra Variables: Included in 'vars'"
+          - "7. Vault Secrets: Included in 'vars' (if decrypted)"
+          - "============================================"
+      tags:
+        - summary
